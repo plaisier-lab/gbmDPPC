@@ -7,7 +7,7 @@
 extern SEXP C_dppc(SEXP inp_vec);
 
 static const R_CallMethodDef CallEntries[] = {
-    {"C_dppc", (DL_FUNC) &C_ccAFv2, 1},
+    {"C_dppc", (DL_FUNC) &C_dppc, 1},
     {NULL, NULL, 0}
 };
 
