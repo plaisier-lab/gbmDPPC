@@ -69,7 +69,7 @@ GetSeuratExpr = function(seurat_obj, assay = 'SCT', layer = 'scale.data') {
 #' @param spatial: whether the data is spatial, defaults to FALSE
 #' @return Seurat object with dppc calls and probabilities for each cell cycle state
 #' @export
-PredictCellCycle = function(seurat_obj, do_sctransform=TRUE, assay='SCT', layer = 'scale.data', gene_id='ensembl', spatial = FALSE) {
+PredictDPPC = function(seurat_obj, do_sctransform=TRUE, assay='SCT', layer = 'scale.data', gene_id='ensembl', spatial = FALSE) {
   cat('Running gbmDPPC:\n')
   # Make a copy of object
   seurat1 = seurat_obj
@@ -107,9 +107,6 @@ PredictCellCycle = function(seurat_obj, do_sctransform=TRUE, assay='SCT', layer 
   cat(paste0('    Marker genes present in this dataset: ', nrow(input_mat),'\n'))
   cat(paste0('    Missing marker genes in this dataset: ', length(missing_genes),'\n'))
   
-  if(nrow(input_mat)<=689) {
-    warning("Overlap below 80%: try setting 'do_sctransform' parameter to TRUE.")
-  }
   
   input_mat_scaled = .scale(as.matrix(input_mat))
   
