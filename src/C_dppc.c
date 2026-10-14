@@ -3,7 +3,7 @@
 
 // onnx2c
 // Git Branch: master
-// Git Commit: a037acc
+// Git Commit: 271d0e5
 
 // ONNX Model
 // Produced By: pytorch, version 2.14.1+cu130
@@ -1552,32 +1552,15 @@ static const float tensor_classifier_6_weight[8][750] =
 };
 static const float tensor_classifier_6_bias[8] = 
 {0.02687450125813484192f, 0.05946607887744903564f, 0.04322345927357673645f, -0.03465516492724418640f, -0.02275065332651138306f, -0.03743993118405342102f, -0.02558260038495063782f, 0.00334253860637545586f};
-static const float tensor_calibrator_0_weight[8][8] = 
-{
-  {5.54491090774536132812f, -1.42300236225128173828f, 3.73512077331542968750f, 7.26480150222778320312f, 1.50571548938751220703f, -3.11003136634826660156f, -8.81800842285156250000f, -6.29998540878295898438f},
-  {3.39596557617187500000f, 0.21594128012657165527f, 2.96017456054687500000f, 5.23597431182861328125f, 1.32732176780700683594f, -1.73264467716217041016f, -8.79471397399902343750f, -4.59589529037475585938f},
-  {5.13533973693847656250f, -1.22860813140869140625f, 5.57159614562988281250f, 7.59554767608642578125f, 2.08241271972656250000f, -2.10779476165771484375f, -9.79973983764648437500f, -7.57985258102416992188f},
-  {10.90796756744384765625f, 36.32439804077148437500f, 9.36662960052490234375f, 95.33114624023437500000f, 26.12773323059082031250f, -136.04656982421875000000f, -25.11389732360839843750f, 12.70525264739990234375f},
-  {3.39101648330688476562f, -1.65179038047790527344f, 2.71757507324218750000f, 5.62793016433715820312f, 3.07457876205444335938f, -1.70595002174377441406f, -7.17371177673339843750f, -4.32433128356933593750f},
-  {-0.21124450862407684326f, 0.77837163209915161133f, 10.78256702423095703125f, -1.80601811408996582031f, -0.87276381254196166992f, 14.40061378479003906250f, -16.59473609924316406250f, -2.70123505592346191406f},
-  {-49.31620788574218750000f, 29.04670333862304687500f, -21.46411705017089843750f, -3.63997006416320800781f, 14.28703498840332031250f, -130.78053283691406250000f, 108.40474700927734375000f, 16.26608467102050781250f},
-  {0.00000000000000000000f, 0.00000000000000000000f, 0.00000000000000000000f, 0.00000000000000000000f, 0.00000000000000000000f, 0.00000000000000000000f, 0.00000000000000000000f, 0.00000000000000000000f}
-};
-static const float tensor_calibrator_0_bias[8] = 
-{-8.99376869201660156250f, -9.48637866973876953125f, -5.31700801849365234375f, -440.84677124023437500000f, 6.47510862350463867188f, -40.86808013916015625000f, -602.81311035156250000000f, 0.00000000000000000000f};
 union tensor_union_0 {
 float tensor_linear[1][750];
 float tensor_linear_1[1][750];
-float tensor_linear_2[1][8];
-float tensor_log[1][8];
 };
 static union tensor_union_0 tu0;
 
 union tensor_union_1 {
 float tensor_leaky_relu[1][750];
 float tensor_leaky_relu_1[1][750];
-float tensor_softmax[1][8];
-float tensor_linear_3[1][8];
 };
 static union tensor_union_1 tu1;
 
@@ -1711,116 +1694,13 @@ FUNC_PREFIX void node_node_linear_2( const float A[1][750], const float B[8][750
 	}
 }
 
-/*
- * Operand:           Softmax
- * Name in ONNX file: node_softmax
- */
-FUNC_PREFIX void node_node_softmax( const float input[1][8], float output[1][8] )
-{
-	/* Softmax 13 (TF, pytorch style)
-	 * Implemented with Softmax template.
-	 * axis = 1
-	 */
-	for( uint32_t i0=0; i0<1; i0++ ) {
-		float max = -INFINITY;
-		for( uint32_t i1=0; i1<8; i1++ ) {
-			max = max>input[i0][i1] ? max :input[i0][i1];
-		};
-		float sum = 0.0;
-		for( uint32_t i1=0; i1<8; i1++ ) {
-			sum += expf(input[i0][i1] - max);
-		};
-		for( uint32_t i1=0; i1<8; i1++ ) {
-			output[i0][i1] = expf(input[i0][i1] - max)/sum;
-		};
-	}
-}
 
-/*
- * Operand:           Log
- * Name in ONNX file: node_log
- */
-FUNC_PREFIX void node_node_log( const float X[1][8], float Y[1][8] )
-{
-	/* Log
-	   Implemented with Elementwise template.
-	   alpha = 0.00000000000000000000
-	   beta = 0.00000000000000000000
-	*/
-	for (unsigned i0=0; i0<1; i0++) {
-	for (unsigned i1=0; i1<8; i1++) {
-		Y[i0][i1] = logf(X[i0][i1]);
-	}
-	}
-}
-
-/*
- * Operand:           Gemm
- * Name in ONNX file: node_linear_3
- */
-FUNC_PREFIX void node_node_linear_3( const float A[1][8], const float B[8][8], const float C[8], float Y[1][8] )
-{
-	/* Gemm */
-	/* alpha   = 1.00000000000000000000
-	   beta    = 1.00000000000000000000
-	   transA  = 0
-	   transB  = 1
-	 */
-	const int M = 1;
-	const int K = 8;
-	const int N = 8;
-	float alpha = 1.00000000000000000000;
-	float beta = 1.00000000000000000000;
-	float (*C_)[8]  = (float(*)[8])C;
-	for( uint32_t r=0; r<M; r++ )
-		for( uint32_t c=0; c<N; c++ ) {
-			float ABrc = 0;
-			for( uint32_t i=0; i<K; i++ ) {
-				float B_el = B[c][i];
-				ABrc += A[r][i] * B_el;
-			}
-			float tmp = ABrc * alpha;
-			tmp += C_[0][c] * beta;
-			Y[r][c] = tmp;
-	}
-}
-
-/*
- * Operand:           Softmax
- * Name in ONNX file: node_softmax_1
- */
-FUNC_PREFIX void node_node_softmax_1( const float input[1][8], float output[1][8] )
-{
-	/* Softmax 13 (TF, pytorch style)
-	 * Implemented with Softmax template.
-	 * axis = -1
-	 */
-	for( uint32_t i0=0; i0<1; i0++ ) {
-		float max = -INFINITY;
-		for( uint32_t i1=0; i1<8; i1++ ) {
-			max = max>input[i0][i1] ? max :input[i0][i1];
-		};
-		float sum = 0.0;
-		for( uint32_t i1=0; i1<8; i1++ ) {
-			sum += expf(input[i0][i1] - max);
-		};
-		for( uint32_t i1=0; i1<8; i1++ ) {
-			output[i0][i1] = expf(input[i0][i1] - max)/sum;
-		};
-	}
-}
-
-
-void entry(const float tensor_input_tensor[1][750], float tensor_softmax_1[1][8]){
+void entry(const float tensor_input_tensor[1][750], float tensor_linear_2[1][8]){
 	node_node_linear( tensor_input_tensor, tensor_classifier_0_weight, tensor_classifier_0_bias, tu0.tensor_linear);
 	node_node_leaky_relu( tu0.tensor_linear, tu1.tensor_leaky_relu);
 	node_node_linear_1( tu1.tensor_leaky_relu, tensor_classifier_3_weight, tensor_classifier_3_bias, tu0.tensor_linear_1);
 	node_node_leaky_relu_1( tu0.tensor_linear_1, tu1.tensor_leaky_relu_1);
-	node_node_linear_2( tu1.tensor_leaky_relu_1, tensor_classifier_6_weight, tensor_classifier_6_bias, tu0.tensor_linear_2);
-	node_node_softmax( tu0.tensor_linear_2, tu1.tensor_softmax);
-	node_node_log( tu1.tensor_softmax, tu0.tensor_log);
-	node_node_linear_3( tu0.tensor_log, tensor_calibrator_0_weight, tensor_calibrator_0_bias, tu1.tensor_linear_3);
-	node_node_softmax_1( tu1.tensor_linear_3, tensor_softmax_1);
+	node_node_linear_2( tu1.tensor_leaky_relu_1, tensor_classifier_6_weight, tensor_classifier_6_bias, tensor_linear_2);
 }
 
 // Wrapper for R in C function
