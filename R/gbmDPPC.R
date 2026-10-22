@@ -29,7 +29,7 @@
 #' @return Seurat expression data.
 #' @export
 #' 
-GetSeuratExpr = function(seurat_obj, assay = 'SCT', layer = 'scale.data') {
+GetSeuratExpr = function(seurat_obj, assay = 'SCT', layer = 'data') {
   if (packageVersion('SeuratObject') >= '5.0.0') {
      # Seurat v5
      return(LayerData(
@@ -69,7 +69,7 @@ GetSeuratExpr = function(seurat_obj, assay = 'SCT', layer = 'scale.data') {
 #' @param spatial: whether the data is spatial, defaults to FALSE
 #' @return Seurat object with dppc calls and probabilities for each cell cycle state
 #' @export
-PredictDPPC = function(seurat_obj, do_sctransform=TRUE, assay='SCT', layer = 'scale.data', gene_id='ensembl', spatial = FALSE) {
+PredictDPPC = function(seurat_obj, do_sctransform=TRUE, assay='SCT', layer = 'data', gene_id='ensembl', spatial = FALSE) {
   cat('Running gbmDPPC:\n')
   # Make a copy of object
   seurat1 = seurat_obj
@@ -110,6 +110,8 @@ PredictDPPC = function(seurat_obj, do_sctransform=TRUE, assay='SCT', layer = 'sc
   
   input_mat_scaled = .scale(as.matrix(input_mat))
   
+  fill_val = min(input_mat_scaled, na.rm = TRUE)
+  
   # Create the input and output arrays (oup_preds) here with 
   # names and dimensions of marker_genes x samples (cols in seurat object 1)
   nscaled_data = matrix(min(input_mat_scaled,na.rm=T),
@@ -119,7 +121,7 @@ PredictDPPC = function(seurat_obj, do_sctransform=TRUE, assay='SCT', layer = 'sc
   
   # Add in the nromalized expression data from the seurat data set 
   nscaled_data[common_genes, ] = input_mat_scaled[common_genes, ]           
-  nscaled_data[!is.finite(nscaled_data)] = 0
+  nscaled_data[is.na(nscaled_data) | !is.finite(nscaled_data)] = fill_val
   
   
   cat(paste0('  Predicting dppc state probabilities...\n'))
