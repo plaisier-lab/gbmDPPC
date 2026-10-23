@@ -108,13 +108,17 @@ PredictDPPC = function(seurat_obj, do_sctransform=TRUE, assay='SCT', layer = 'da
   cat(paste0('    Missing marker genes in this dataset: ', length(missing_genes),'\n'))
   
   
+  # First scale (matches the R prep that produced the training CSVs)
   input_mat_scaled = .scale(as.matrix(input_mat))
+  
+  # Second scale (matches the extra _scale call in the Python training script)
+  input_mat_scaled = .scale(input_mat_scaled)
   
   fill_val = min(input_mat_scaled, na.rm = TRUE)
   
   # Create the input and output arrays (oup_preds) here with 
   # names and dimensions of marker_genes x samples (cols in seurat object 1)
-  nscaled_data = matrix(min(input_mat_scaled,na.rm=T),
+  nscaled_data = matrix(fill_val,
                         nrow = length(marker_genes),
                         ncol = ncol(seurat1), 
                         dimnames = list(marker_genes,colnames(seurat1)))
