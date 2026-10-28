@@ -111,9 +111,6 @@ PredictDPPC = function(seurat_obj, do_sctransform=TRUE, assay='SCT', layer = 'da
   # First scale (matches the R prep that produced the training CSVs)
   input_mat_scaled = .scale(as.matrix(input_mat))
   
-  # Second scale (matches the extra _scale call in the Python training script)
-  input_mat_scaled = .scale(input_mat_scaled)
-  
   fill_val = min(input_mat_scaled, na.rm = TRUE)
   
   # Create the input and output arrays (oup_preds) here with 
