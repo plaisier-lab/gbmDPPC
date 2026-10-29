@@ -135,8 +135,10 @@ PredictDPPC = function(seurat_obj, do_sctransform=TRUE, assay='SCT', layer = 'da
   # We need the dataframe with rows as samples hence the transpose here
   df1 = data.frame(t(oup_preds))
   cat(paste0('  Choosing dppc state...\n'))
-    
-  DPPCState = data.frame(factor(rownames(oup_preds)[apply(oup_preds,2,which.max)], levels=c('dppc1','dppc2','dppc3','dppc4','dppc5','dppc6','dppc7','dppc8')), row.names = colnames(oup_preds))
+  
+  # fix extraction of the argmax error due to calibrator list error from apply (data.frame(factor(rownames(oup_preds)[apply(oup_preds,2,which.max)], levels...)
+  idx = max.col(t(oup_preds), ties.method = 'first')  
+  DPPCState = data.frame(dppc = factor(rownames(oup_preds)[idx], levels=c('dppc1','dppc2','dppc3','dppc4','dppc5','dppc6','dppc7','dppc8')), row.names = colnames(oup_preds))
     
   colnames(DPPCState) = 'dppc'
   df1[,'dppc'] = DPPCState$dppc
