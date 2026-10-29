@@ -159,7 +159,7 @@ PredictDPPC = function(seurat_obj, do_sctransform=TRUE, assay='SCT', layer = 'da
 #' @return A DimPlot object that can be plotted.
 #' @export
 DimPlot.dppc = function(seurat_obj, ...) {
-  dp1 = DimPlot(seurat_obj, group.by='dppc', cols = c('dppc1' = '#E41A1C', 'dppc2' = '#377EB8', 'dppc3' = '#4DAF4A','dppc4' = '#984EA3', 'dppc5' = '#FF7F00', 'dppc6' = '#E6AB02', 'dppc7' = '#A65628', 'dppc8' = '#F781BF'), ...)
+  dp1 = DimPlot(seurat_obj, group.by='dppc', cols = c('dppc1' = '#E41A1C', 'dppc2' = '#377EB8', 'dppc3' = '#4DAF4A','dppc4' = '#984EA3', 'dppc5' = '#FF7F00', 'dppc6' = '#4D4D4D', 'dppc7' = '#A65628', 'dppc8' = '#F781BF'), ...)
   return(dp1)
 }
 
@@ -172,7 +172,7 @@ DimPlot.dppc = function(seurat_obj, ...) {
 #' @return A DimPlot object that can be plotted.
 #' @export
 SpatialDimPlot.dppc = function(seurat_obj, ...) {
-  dp1 = SpatialDimPlot(seurat_obj, group.by='dppc', cols = c('dppc1' = '#E41A1C', 'dppc2' = '#377EB8', 'dppc3' = '#4DAF4A','dppc4' = '#984EA3', 'dppc5' = '#FF7F00', 'dppc6' = '#E6AB02', 'dppc7' = '#A65628', 'dppc8' = '#F781BF'), ...)
+  dp1 = SpatialDimPlot(seurat_obj, group.by='dppc', cols = c('dppc1' = '#E41A1C', 'dppc2' = '#377EB8', 'dppc3' = '#4DAF4A','dppc4' = '#984EA3', 'dppc5' = '#FF7F00', 'dppc6' = '#4D4D4D', 'dppc7' = '#A65628', 'dppc8' = '#F781BF'), ...)
   return(dp1)
 }
 
